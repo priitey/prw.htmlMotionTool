@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Motion Tool</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "https://esm.sh/lit"
+        }
+      }
+    </script>
+    <script type="module" src="cell.js"></script>
+  </head>
+  <body>
+    <aside class="control-panel" aria-label="Animation controls">
+      <h1>Motion Tool Controls</h1>
+
+      <div class="control-row two-up">
+        <label>
+          Background
+          <input id="control-bg" type="color" />
+        </label>
+        <label>
+          Foreground
+          <input id="control-fg" type="color" />
+        </label>
+      </div>
+
+      <label>
+        Font Family
+        <input
+          id="control-font-family"
+          type="text"
+          placeholder="e.g. IBM Plex Mono, monospace"
+        />
+      </label>
+
+      <label>
+        Text Content
+        <input id="control-cell-content" type="text" maxlength="18" />
+      </label>
+
+      <div class="control-row two-up">
+        <label>
+          Main Loop (seconds)
+          <input
+            id="control-loop-seconds"
+            type="number"
+            min="4"
+            max="120"
+            step="1"
+          />
+        </label>
+        <label>
+          Font Size (px)
+          <input
+            id="control-font-size"
+            type="number"
+            min="8"
+            max="64"
+            step="1"
+          />
+        </label>
+      </div>
+
+      <div class="control-row two-up">
+        <label>
+          Grid Columns
+          <input id="control-grid-cols" type="number" min="1" max="24" step="1" />
+        </label>
+        <label>
+          Grid Rows
+          <input id="control-grid-rows" type="number" min="1" max="24" step="1" />
+        </label>
+      </div>
+
+      <label>
+        Stage 1 Reset On Loop Back
+        <select id="control-loop-reset-toggle">
+          <option value="on">On (no reset)</option>
+          <option value="off">Off (reset enabled)</option>
+        </select>
+      </label>
+
+      <fieldset class="stage-controls">
+        <legend>Stage Controls</legend>
+
+        <div class="stage-row" data-stage="0">
+          <strong>Stage 1</strong>
+          <select data-stage-index="0" data-kind="mode"></select>
+          <select data-stage-index="0" data-kind="target"></select>
+        </div>
+        <div class="stage-row" data-stage="1">
+          <strong>Stage 2</strong>
+          <select data-stage-index="1" data-kind="mode"></select>
+          <select data-stage-index="1" data-kind="target"></select>
+        </div>
+        <div class="stage-row" data-stage="2">
+          <strong>Stage 3</strong>
+          <select data-stage-index="2" data-kind="mode"></select>
+          <select data-stage-index="2" data-kind="target"></select>
+        </div>
+        <div class="stage-row" data-stage="3">
+          <strong>Stage 4</strong>
+          <select data-stage-index="3" data-kind="mode"></select>
+          <select data-stage-index="3" data-kind="target"></select>
+        </div>
+      </fieldset>
+    </aside>
+
+    <main>
+      <!-- Main App goes here -->
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
